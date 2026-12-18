@@ -1,0 +1,10 @@
+<resources>
+    <color name="crimson_window_bg">#0A0A0B</color>
+    <style name="Theme.CrimsonLens" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/crimson_window_bg</item>
+        <item name="android:statusBarColor">@color/crimson_window_bg</item>
+        <item name="android:navigationBarColor">@color/crimson_window_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
