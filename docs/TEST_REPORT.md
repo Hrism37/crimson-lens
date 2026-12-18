@@ -8,9 +8,12 @@ CI 工作流 [`.github/workflows/android.yml`](../.github/workflows/android.yml)
 
 | 步骤 | 命令 | 结果 |
 | --- | --- | --- |
-| 单元测试 | `gradle :shared-color-engine:testDebugUnitTest` | 见具体构建记录（Curves / ColorMath / Presets 单元测试） |
-| Release 构建 | `gradle :screen-filter:assembleRelease :crimson-camera:assembleRelease` | 见具体构建记录 |
-| 产物归档 | `crimson-lens-apks` Artifact | 两个 APK |
+| 单元测试 | `gradle :shared-color-engine:testDebugUnitTest` | ✅ 通过（Curves / ColorMath / Presets 共 50 个测试） |
+| Release 构建 | `gradle :screen-filter:assembleRelease :crimson-camera:assembleRelease` | ✅ 通过 |
+| 产物归档 | `crimson-lens-apks` Artifact | ✅ 已上传 `crimson-screen-filter-1.0.0.apk`、`crimson-camera-1.0.0.apk` |
+
+最近一次成功构建：[run 50326425389](https://github.com/Hrism37/crimson-lens/actions/runs/50326425389)，提交 `262b9bc791acbcb99a50d13d5a897241f3b83be5`。  
+此前两次构建分别修复了 `CurveEditState` 的 JVM 属性/方法签名冲突，以及 `SurfaceHolder.getSurfaceFrame()` 参数、`MediaProjection.createVirtualDisplay()` 参数顺序、`DisplayManager.DisplayListener` SAM 构造这三处编译错误。当前代码已通过编译与单元测试；尚未进行真机测试（见第 2 节）。
 
 具体运行结果见仓库 Actions 页面：https://github.com/Hrism37/crimson-lens/actions
 
