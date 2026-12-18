@@ -37,8 +37,10 @@ class CurveEditState(initial: ColorParams) {
     var params: ColorParams by mutableStateOf(initial)
         private set
 
-    var channel: CurveChannel by mutableStateOf(CurveChannel.MASTER)
-        private set
+    private var selectedChannel: CurveChannel by mutableStateOf(CurveChannel.MASTER)
+
+    /** Currently selected curve channel. */
+    val channel: CurveChannel get() = selectedChannel
 
     private var baseline: ColorParams by mutableStateOf(initial)
     private var committed: ColorParams by mutableStateOf(initial)
@@ -59,7 +61,7 @@ class CurveEditState(initial: ColorParams) {
     }
 
     fun setChannel(channel: CurveChannel) {
-        this.channel = channel
+        selectedChannel = channel
     }
 
     /** Replaces the current channel's curve without touching history. */
