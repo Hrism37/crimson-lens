@@ -113,8 +113,12 @@ private fun CrimsonCameraApp(controller: CameraController) {
     }
     DisposableEffect(context) {
         val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager
-        val listener = DisplayManager.DisplayListener {
-            controller.setDisplayRotation(readDisplayRotationDegrees(context))
+        val listener = object : DisplayManager.DisplayListener {
+            override fun onDisplayAdded(displayId: Int) {}
+            override fun onDisplayRemoved(displayId: Int) {}
+            override fun onDisplayChanged(displayId: Int) {
+                controller.setDisplayRotation(readDisplayRotationDegrees(context))
+            }
         }
         try {
             displayManager?.registerDisplayListener(listener, null)

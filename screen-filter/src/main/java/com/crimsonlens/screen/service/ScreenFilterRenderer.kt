@@ -284,8 +284,8 @@ class ScreenFilterRenderer(
                 w,
                 h,
                 density,
-                inSurface,
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+                inSurface,
                 null,
                 handler
             )

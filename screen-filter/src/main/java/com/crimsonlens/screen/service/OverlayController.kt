@@ -349,10 +349,10 @@ class OverlayController(
     }
 
     private fun surfaceSize(holder: SurfaceHolder): IntArray {
-        val rect = Rect()
-        try {
-            holder.getSurfaceFrame(rect)
+        val rect = try {
+            holder.surfaceFrame ?: Rect()
         } catch (_: Throwable) {
+            Rect()
         }
         if (rect.width() > 0 && rect.height() > 0) {
             return intArrayOf(rect.width(), rect.height())
